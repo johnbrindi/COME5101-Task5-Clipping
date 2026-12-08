@@ -1,0 +1,39 @@
+=== Cohen-Sutherland line clipping ===
+PASS  codes of (5,15) and (35,30) are 0001 and 1010
+Segment (5, 15)-(35, 30)
+  codes: 0001 and 1010
+  (5, 15) clipped at left   x = 10 -> (10, 17.5), new code 0000
+  (35, 30) clipped at right  x = 30 -> (30, 27.5), new code 1000
+  (30, 27.5) clipped at top    y = 25 -> (25, 25), new code 0000
+  OR = 0000 -> accepted
+  clipped to (10, 17.5)-(25, 25)
+PASS  (5,15)-(35,30) clipped to (10,17.5)-(25,25)
+
+PASS  codes of (0,0) and (8,30) are 0101 and 1001
+Segment (0, 0)-(8, 30)
+  codes: 0101 and 1001
+  AND = 0001 -> trivially rejected
+PASS  (0,0)-(8,30) trivially rejected
+
+Segment (12, 12)-(28, 20)
+  codes: 0000 and 0000
+  OR = 0000 -> accepted
+  clipped to (12, 12)-(28, 20)
+PASS  (12,12)-(28,20) accepted unchanged
+
+Segment (0, 22)-(14, 32)
+  codes: 0001 and 1000
+  (0, 22) clipped at left   x = 10 -> (10, 29.14), new code 1000
+  AND = 1000 -> trivially rejected
+PASS  (0,22)-(14,32) rejected after one clip
+
+=== Point clipping ===
+PASS  (20,20) inside
+PASS  (10,25) on the corner is inside
+PASS  (5,15) outside
+PASS  (20,26) outside
+
+=== Sutherland-Hodgman polygon clipping ===
+SKIP  not written yet
+
+10 passed, 0 failed
